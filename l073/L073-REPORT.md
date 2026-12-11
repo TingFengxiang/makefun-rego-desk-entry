@@ -3,8 +3,11 @@
 - Leaf: L073-re2, weight 8, wave 4, layer builtins. Parents: L005-eval (landed with G01).
 - Model: Codex gpt-6.2-astra, reasoning effort high (astra verified accessible; chosen for the
   hardest leaf per the user's instruction to pick by complexity).
-- Campaign head: `074b8efa0769ca959c310eb941453a41afea9181`, branch `l073-re2`, in a fresh clone
-  at `~/workspace/goals/taskbounty/hidden_files/makefun/rego/spec-rego-l073`.
+- Campaign head: `074b8efa0769ca959c310eb941453a41afea9181` at build time, branch `l073-re2`, in a fresh clone
+  at `~/workspace/goals/taskbounty/hidden_files/makefun/rego/spec-rego-l073`; rebased onto
+  `77d8ebecc7ecb8cc602a98ee1a7cb5b44137da29` on 2026-12-11 (L008-default landed 2026-12-11 20:31 CST;
+  its files do not overlap any L073 file, rebase was clean, leaf files byte-identical before/after).
+  Rebased branch commit: `3048421a04bf9b434c6cbbb3fc229a89ce112cbe`.
 - Work tree at finish (only leaf-owned files): `M src/builtins/re2.js`, `?? docs/`,
   `?? src/builtins/re2/`, `?? test/L073-re2-examples.js`, `?? test/L073-re2.js`. No commit was
   made in the campaign clone; the entry repo holds the copy.
@@ -32,6 +35,16 @@
 
 - Example results byte-identical between runs; per case: ex1–ex2 `x = false`, ex3–ex7 `x = true`,
   ex8 `x = false`, ex9 empty result set — matching the fixture's expected bindings.
+
+## Re-verification after rebase onto 77d8ebe (2026-12-11, user authorized)
+
+| Check | Run 1 | Run 2 |
+| --- | ---: | ---: |
+| Leaf tests (`node --test test/L073-re2.js test/L073-re2-examples.js`) | 23/23 | 23/23 |
+| Public examples (`node tools/run.mjs --cases <dir with L073-re2.json>`, scored on bindings vs fixture expect) | 9/9 | 9/9 |
+| Full suite (`node --test test/*.js`) | 34/34 | 34/34 |
+
+- Example run outputs byte-identical between the two rebase runs, same per-case results as before the rebase.
 - No example failed because of L013-unify (which is not landed): the existing evaluator handles
   the bindings the examples use.
 - Codex's offline differential check vs Go 1.27.1's regexp engine (via gojq in the local GitHub
