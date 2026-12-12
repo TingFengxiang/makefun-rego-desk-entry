@@ -74,3 +74,17 @@
   submission `01a26504-1352-7053-81b3-0c24c2c34aca`, deadline 2026-12-18 20:00 CST).
 - The desk's hidden cases are the final judge; a `not_reproduced`/`test_failed` outcome would
   mean the leaf's case set needs more work.
+
+## Resubmission rebase (2026-12-12)
+
+- First submission (2026-12-11, made_from `77d8ebe`) was judged 0 points "not reproduced":
+  all 9 public cases need L013-unify, which landed at 21:33 CST, after judging at 21:19 CST.
+  L013-unify, L014-collections and L011-functions have since landed.
+- Rebased branch `l073-re2` onto campaign head
+  `cee863033e92b2e48072373e6ecbbda04e517338` on 2026-12-12 (clean, no conflicts; leaf files
+  byte-identical before/after). Rebased branch commit: `41dcd03c731166f3427c5e0a9d762ddd0e038eec`.
+- Re-verification on the rebased code (run twice, identical): leaf tests 23/23, full suite
+  50/50 (grew from 34/34 as L008/L011/L013/L014 tests landed; 0 failures), public examples
+  9/9 via `tools/run.mjs` (result files byte-identical, bindings match `expect` for all 9).
+- Resubmitted after the desk check allowance reopened (2026-12-12 20:57:38 CST), made_from
+  `cee863033e92b2e48072373e6ecbbda04e517338`.
